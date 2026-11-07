@@ -61,7 +61,7 @@ function fakeContext() {
 
 test('wired up: a repeat across steps is stopped on the fifth, and a new turn starts clean', async () => {
   const f = fakeContext()
-  apply(f.ctx, {})
+  apply(f.ctx, { modeFile: false })
   for (let step = 1; step <= 4; step++) {
     await f.step(1)
     assert.equal(await f.call('glob', { pattern: '*.py' }), 'ran', `step ${step}`)
@@ -74,7 +74,7 @@ test('wired up: a repeat across steps is stopped on the fifth, and a new turn st
 
 test('wired up: after the step budget every tool call is denied with a wrap-up message', async () => {
   const f = fakeContext()
-  apply(f.ctx, { maxStepsPerTurn: 3 })
+  apply(f.ctx, { modeFile: false, maxStepsPerTurn: 3 })
   for (let step = 1; step <= 3; step++) {
     await f.step(1)
     assert.equal(await f.call('read', { path: `f${step}` }), 'ran')
@@ -87,7 +87,7 @@ test('wired up: after the step budget every tool call is denied with a wrap-up m
 
 test('bad config fails loud', () => {
   const f = fakeContext()
-  assert.throws(() => apply(f.ctx, { window: 0 }), /window must be an integer >= 1/)
-  assert.throws(() => apply(f.ctx, { maxStepsPerTurn: -1 }), /maxStepsPerTurn must be an integer >= 0/)
-  assert.doesNotThrow(() => apply(f.ctx, { maxStepsPerTurn: 0 }))
+  assert.throws(() => apply(f.ctx, { modeFile: false, window: 0 }), /window must be an integer >= 1/)
+  assert.throws(() => apply(f.ctx, { modeFile: false, maxStepsPerTurn: -1 }), /maxStepsPerTurn must be an integer >= 0/)
+  assert.doesNotThrow(() => apply(f.ctx, { modeFile: false, maxStepsPerTurn: 0 }))
 })
