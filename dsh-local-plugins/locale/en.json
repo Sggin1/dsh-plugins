@@ -1,0 +1,1 @@
+{ "meta": { "title": "Local plugins tab", "description": "Adds a Local tab to Plugins listing every plugin loaded from a local file or folder: status, startup errors, on/off, open its folder, and install a bundle from a folder (default D:\\Projects\\dsh\\plugins)." } }

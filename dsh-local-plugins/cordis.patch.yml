@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-local-plugins
+      name: '@local/dsh-local-plugins'

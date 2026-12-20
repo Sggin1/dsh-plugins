@@ -1,0 +1,6 @@
+{
+ "meta": {
+  "title": "Delete sessions",
+  "description": "Adds Delete to a session's menu. The session is marked [deleted] and archived at once; purge.mjs, run while DSH is stopped (for example by your launcher), moves it to a holding folder kept 14 days. Plain Archive keeps sessions."
+ }
+}

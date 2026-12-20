@@ -12,6 +12,8 @@ Each folder is one plugin with its own README. All but `live-model-refresh` have
 | [`tool-call-flood-guard`](tool-call-flood-guard/) | Stops a looping model from flooding the context: an identical tool call runs once per reply, repeats across replies are capped, and a turn has a step budget. |
 | [`dsh-auto`](dsh-auto/) | A "DSH Auto" permission mode: escalation requests that match fixed rules (local programs, paths inside allowed folders) are approved automatically, the rest ask you; `/auto net` for time- or count-limited network access. Windows / `pwsh`. |
 | [`dsh-guard`](dsh-guard/) | Blocks tool calls that name a vault folder, and in a dedicated preset anything outside the allowed folders, from one `allow.txt`. |
+| [`dsh-session-delete`](dsh-session-delete/) | Adds **Delete** to a session's menu: the session is marked and archived at once, and `purge.mjs`, run while DSH is stopped, moves it to a holding folder for 14 days. Plain Archive keeps sessions. |
+| [`dsh-local-plugins`](dsh-local-plugins/) | A **Local** tab on the Plugins page listing the plugins you run from your own files and folders: status, startup errors, on/off, open folder, and install from a folder. |
 
 ## Installing a plugin
 
