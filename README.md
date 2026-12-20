@@ -2,7 +2,7 @@
 
 Small plugins for [DSH (DeepSeek Harness)](https://github.com/deepseek-ai/deepseek-harness), written while running local model servers.
 These are independent community plugins, not part of DSH or affiliated with its authors.
-Each folder is one plugin with its own README. All but `live-model-refresh` have unit tests (`node --test <folder>/<name>.test.mjs`, Node 22).
+Each folder is one plugin with its own README. All but `live-model-refresh` have unit tests (`node --test <folder>/<name>.test.mjs`, Node 22). `dsh-auto` and `dsh-guard` are Windows-only and tested on DSH 0.3.0-rc.4; the others predate it.
 
 | Plugin | What it does |
 |---|---|
@@ -10,6 +10,8 @@ Each folder is one plugin with its own README. All but `live-model-refresh` have
 | [`web-search-keyless`](web-search-keyless/) | A `web_search` provider that needs no paid key by default (DuckDuckGo), with Bing (scraping, opt-in) and the Brave Search API (keyed, opt-in) as options. |
 | [`live-model-refresh`](live-model-refresh/) | Keeps each provider's model list fresh and marks it `[up]` / `[down]` by probing its endpoint (DSH's own dot only means "route registered"). |
 | [`tool-call-flood-guard`](tool-call-flood-guard/) | Stops a looping model from flooding the context: an identical tool call runs once per reply, repeats across replies are capped, and a turn has a step budget. |
+| [`dsh-auto`](dsh-auto/) | A "DSH Auto" permission mode: escalation requests that match fixed rules (local programs, paths inside allowed folders) are approved automatically, the rest ask you; `/auto net` for time- or count-limited network access. Windows / `pwsh`. |
+| [`dsh-guard`](dsh-guard/) | Blocks tool calls that name a vault folder, and in a dedicated preset anything outside the allowed folders, from one `allow.txt`. |
 
 ## Installing a plugin
 
@@ -17,7 +19,7 @@ Each folder is one plugin with its own README. All but `live-model-refresh` have
 2. Add an `insert` block for it to `cordis.patch.yml` (each plugin's README has a copy-paste example).
 3. Restart DSH.
 
-All four plugins use named exports only (the loader does `exports.default ?? exports`) and can be removed by deleting their block
+All plugins use named exports only (the loader does `exports.default ?? exports`) and can be removed by deleting their block
 from the config. On bad config, `tool-call-flood-guard` throws at load; `serve-pull` falls back to its defaults and skips entries it
 cannot use, and `web-search-keyless` throws at load on an unknown engine or a missing API key.
 
