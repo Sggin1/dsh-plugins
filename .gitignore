@@ -6,3 +6,11 @@ node_modules/
 *.bak-*
 .DS_Store
 Thumbs.db
+
+# Local DSH configuration and permissions
+allow.txt
+acl-allowlist.txt
+.credentials.yaml
+settings.yaml
+cordis.yml
+/cordis.patch.yml
