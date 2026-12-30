@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-handoff
+      name: '@local/dsh-handoff'
