@@ -376,8 +376,8 @@ export function apply(ctx, config) {
   const text = (kind, value) => ({ kind, text: value })
   ctx.effect(() => ctx.commands.register({
     name: 'auto',
-    description: 'DSH Auto: rule-based approval for this session (on | off | status | log | net ...)',
-    input: { hint: 'on | off | status | log | net on|off|15m|5' },
+    description: 'Rule-based approvals for this session\n/auto on · off · status · log\n/auto net on · off · status · 15m · 2h · 5 (requests)',
+    input: { hint: 'on | off | status | log | net on|off|status|15m|2h|5' },
     handler: ({ agent, rawInput }) => {
       const session = agent.session
       const arg = rawInput.trim().toLowerCase() || 'status'
@@ -411,7 +411,7 @@ export function apply(ctx, config) {
         if (r.entries.length === 0) return text('success', 'No DSH Auto decisions in this session yet.')
         return text('success', r.entries.map(e => `${e.time.slice(11, 19)} ${e.allow ? 'ALLOW' : 'ASK  '} ${e.tool}: ${e.why}`).join('\n'))
       }
-      return text('error', 'Usage: /auto on | off | status | log | net on|off|<minutes>m|<count>')
+      return text('error', 'Usage: /auto on | off | status | log | net on|off|status|<minutes>m|<hours>h|<count>')
     },
   }), 'dsh-auto: /auto')
 }

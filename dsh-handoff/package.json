@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-handoff",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "description": "Project maintenance and fresh sessions with Park and Go.",
